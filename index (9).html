@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Casa Fenollar — Restaurante</title>
+<meta name="description" content="Sitio de muestra de restaurante.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --mar:#0f2a3d; --mar-2:#16384f; --arena:#f5efe4; --arena-2:#ebe2d2;
+    --tinta:#1b1f23; --suave:#5d646b; --linea:#ddd3c2; --coral:#c8643b; --coral-2:#a94f2b; --blanco:#fff;
+    --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;scroll-padding-top:70px}
+  body{font-family:var(--sans);color:var(--tinta);background:var(--arena);line-height:1.6;font-size:16px}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Aviso de propuesta */
+  .propuesta{background:var(--coral);color:#fff;text-align:center;font-size:13px;font-weight:500;padding:8px 16px}
+
+  /* Navegación */
+  header{position:sticky;top:0;z-index:50;background:#0f2a3d;color:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .marca{font-family:var(--serif);font-size:24px;font-weight:600;text-decoration:none;letter-spacing:.5px}
+  .marca small{display:block;font-family:var(--sans);font-size:10px;letter-spacing:3px;text-transform:uppercase;opacity:.7;margin-top:-4px}
+  .menu{display:flex;gap:26px;list-style:none;align-items:center}
+  .menu a{text-decoration:none;font-size:14px;opacity:.9}
+  .menu a:hover{opacity:1;color:#f2b79c}
+  .btn{display:inline-block;background:var(--coral);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 22px;border-radius:6px;border:0;cursor:pointer;font-family:var(--sans)}
+  .btn:hover{background:var(--coral-2)}
+  .btn.borde{background:transparent;border:1.5px solid #fff}
+  .btn.borde:hover{background:rgba(255,255,255,.12)}
+  .tel-nav{font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+  .burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+  @media(max-width:900px){
+    .menu{display:none;position:absolute;top:64px;left:0;right:0;background:var(--mar);flex-direction:column;padding:18px 20px 24px;gap:16px}
+    .menu.abierto{display:flex}
+    .burger{display:block}
+  }
+
+  /* Hero */
+  .hero{position:relative;min-height:88vh;display:flex;align-items:center;color:#fff;
+    background:linear-gradient(180deg,rgba(15,42,61,.55),rgba(15,42,61,.75)),url("https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/hero/restaurante-interior.jpg") center/cover}
+  .hero .eti{text-transform:uppercase;letter-spacing:4px;font-size:12px;opacity:.85}
+  .hero h1{font-family:var(--serif);font-size:clamp(46px,9vw,88px);font-weight:600;line-height:1.02;margin:14px 0 18px}
+  .hero p{max-width:560px;font-size:18px;opacity:.92}
+  .hero .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .desde{position:absolute;right:20px;bottom:24px;font-family:var(--serif);font-style:italic;font-size:20px;opacity:.85}
+
+  /* Franja de datos */
+  .franja{background:var(--mar-2);color:#fff}
+  .franja .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:22px 20px}
+  .franja div{font-size:14px}
+  .franja b{display:block;font-family:var(--serif);font-size:20px;font-weight:600}
+  .franja a{text-decoration:none}
+  @media(max-width:700px){.franja .wrap{grid-template-columns:1fr}}
+
+  section{padding:84px 0}
+  .cab{text-align:center;margin-bottom:44px}
+  .cab span{text-transform:uppercase;letter-spacing:4px;font-size:12px;color:var(--coral);font-weight:600}
+  .cab h2{font-family:var(--serif);font-size:clamp(36px,6vw,52px);font-weight:600;color:var(--mar);line-height:1.1;margin-top:6px}
+  .cab p{color:var(--suave);max-width:620px;margin:12px auto 0}
+
+  /* Historia */
+  .historia{background:var(--blanco)}
+  .historia .grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .historia h2{font-family:var(--serif);font-size:clamp(34px,5vw,46px);color:var(--mar);line-height:1.1;margin:8px 0 18px}
+  .historia p{color:var(--suave);margin-bottom:14px}
+  .historia img{border-radius:10px;aspect-ratio:4/3;object-fit:cover;width:100%}
+  @media(max-width:800px){.historia .grid{grid-template-columns:1fr}}
+
+  /* Carta */
+  .tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+  .tab{background:transparent;border:1.5px solid var(--linea);color:var(--tinta);padding:9px 18px;border-radius:999px;font-family:var(--sans);font-size:14px;font-weight:500;cursor:pointer}
+  .tab.activa{background:var(--mar);border-color:var(--mar);color:#fff}
+  .platos{display:none;grid-template-columns:repeat(2,1fr);gap:18px}
+  .platos.activa{display:grid}
+  @media(max-width:760px){.platos{grid-template-columns:1fr}}
+  .plato{display:grid;grid-template-columns:96px 1fr;gap:16px;background:var(--blanco);border-radius:10px;padding:14px;align-items:center}
+  .plato img{width:96px;height:96px;object-fit:cover;border-radius:8px}
+  .plato .fila{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+  .plato h3{font-family:var(--serif);font-size:22px;color:var(--mar);font-weight:600;line-height:1.15}
+  .plato .precio{font-weight:600;color:var(--coral);white-space:nowrap}
+  .plato p{font-size:14px;color:var(--suave);margin-top:4px}
+  .nota-carta{text-align:center;font-size:13px;color:var(--suave);margin-top:22px}
+
+  /* Galería */
+  .galeria{background:var(--blanco)}
+  .fotos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .fotos img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px}
+  @media(max-width:700px){.fotos{grid-template-columns:repeat(2,1fr)}}
+
+  /* Reservas */
+  .reservas{background:var(--mar);color:#fff}
+  .reservas .cab h2{color:#fff}
+  .reservas .cab p{color:rgba(255,255,255,.8)}
+  form{max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  label{font-size:13px;font-weight:500;display:block;margin-bottom:6px;opacity:.9}
+  input,select,textarea{width:100%;padding:12px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font-family:var(--sans);font-size:15px}
+  select option{color:#000}
+  input::placeholder,textarea::placeholder{color:rgba(255,255,255,.55)}
+  .ancho{grid-column:1/-1}
+  form .btn{width:100%;padding:15px;font-size:16px}
+  @media(max-width:600px){form{grid-template-columns:1fr}}
+  .ok{display:none;max-width:520px;margin:0 auto;text-align:center;background:rgba(255,255,255,.08);border-radius:10px;padding:34px 24px}
+  .ok h3{font-family:var(--serif);font-size:34px;margin-bottom:8px}
+  .o-llama{text-align:center;margin-top:22px;opacity:.85}
+  .o-llama a{font-weight:600}
+
+  /* Horarios y contacto */
+  .info .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media(max-width:800px){.info .grid{grid-template-columns:1fr}}
+  .tabla{background:var(--blanco);border-radius:10px;padding:8px 22px}
+  .tabla div{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--linea);font-size:15px}
+  .tabla div:last-child{border-bottom:0}
+  .tabla span:last-child{font-weight:500}
+  .contacto{display:grid;gap:14px}
+  .dato{background:var(--blanco);border-radius:10px;padding:16px 20px}
+  .dato small{display:block;text-transform:uppercase;letter-spacing:2px;font-size:11px;color:var(--coral);font-weight:600}
+  .dato a,.dato p{font-size:18px;font-weight:500;text-decoration:none;color:var(--mar)}
+  iframe{width:100%;height:240px;border:0;border-radius:10px}
+
+  /* FAQ */
+  .faq{background:var(--blanco)}
+  details{max-width:760px;margin:0 auto 10px;border:1px solid var(--linea);border-radius:10px;padding:0 20px}
+  summary{cursor:pointer;list-style:none;padding:17px 0;font-weight:600;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--coral);font-size:20px;line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 0 18px;color:var(--suave)}
+
+  footer{background:#0a1e2c;color:rgba(255,255,255,.8);padding:50px 0 26px;font-size:14px}
+  footer .grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px;margin-bottom:30px}
+  @media(max-width:700px){footer .grid{grid-template-columns:1fr}}
+  footer h4{color:#fff;font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+  footer a{text-decoration:none;display:block;margin-bottom:6px}
+  footer .legal{border-top:1px solid rgba(255,255,255,.12);padding-top:18px;font-size:12px;opacity:.7;display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+
+  .flotante{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:10px}
+  .flotante a{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  .f-tel{background:var(--mar-2)} .f-res{background:var(--coral)}
+
+  .platos{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:900px){.platos{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:560px){.platos{grid-template-columns:1fr}}
+  .plato{display:block;padding:0;overflow:hidden;box-shadow:0 4px 16px rgba(15,42,61,.08)}
+  .plato img{width:100%;height:auto;aspect-ratio:16/10;border-radius:0}
+  .plato>div{padding:14px 16px 18px}
+  .estrella{background:var(--blanco);padding:70px 0}
+  .estrellas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  @media(max-width:760px){.estrellas{grid-template-columns:1fr}}
+  .estrellas figure{position:relative;border-radius:12px;overflow:hidden}
+  .estrellas img{width:100%;aspect-ratio:4/5;object-fit:cover}
+  .estrellas figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 18px 16px;color:#fff;background:linear-gradient(transparent,rgba(10,30,44,.85))}
+  .estrellas figcaption b{display:block;font-family:var(--serif);font-size:26px;font-weight:600}
+  .estrellas figcaption span{font-size:14px;opacity:.9}
+  .mapa-card{background:var(--mar);color:#fff;border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .mapa-card p{opacity:.85;font-size:15px}
+</style>
+</head>
+<body>
+<div class="propuesta" id="aviso">Sitio de muestra · Restaurante ficticio · Imágenes de ejemplo</div>
+<header><nav class="wrap nav">
+<a href="#inicio" class="marca"><span class="k-nombre">Casa Fenollar</span><small>Restaurante · <span class="k-ciudad">Valencia</span></small></a>
+<button class="burger" aria-label="Abrir menú" onclick="document.getElementById('menu').classList.toggle('abierto')">☰</button>
+<ul class="menu" id="menu"><li><a href="#historia">La casa</a></li><li><a href="#carta">Carta</a></li><li><a href="#galeria">Galería</a></li><li><a href="#horarios">Horario</a></li><li><a href="#faq">Preguntas</a></li>
+<li><a class="tel-nav k-tel k-tel-link" href="tel:+34960000000">960 00 00 00</a></li><li><a class="btn" href="#reservas">Reservar mesa</a></li></ul>
+</nav></header>
+<section class="hero" id="inicio"><div class="wrap">
+<div class="eti">Cocina mediterránea</div><h1 class="k-nombre">Casa Fenollar</h1>
+<p>Producto de temporada, cocina cuidada y sobremesas largas en <span class="k-ciudad">Valencia</span>.</p>
+<div class="acciones"><a class="btn" href="#reservas">Reservar mesa</a><a class="btn borde" href="#carta">Ver la carta</a></div>
+</div><div class="desde" id="desde" hidden>Desde <span class="k-desde"></span></div></section>
+<div class="franja"><div class="wrap">
+<div><b>Reserva en 1 minuto</b>Online, a cualquier hora</div>
+<div><b><a class="k-tel k-tel-link" href="tel:+34960000000">960 00 00 00</a></b>O llámanos si lo prefieres</div>
+<div><b class="k-dir">Calle de ejemplo, 1</b><span class="k-ciudad">Valencia</span></div>
+</div></div>
+<section class="historia" id="historia"><div class="wrap grid"><div>
+<span class="cab" style="display:block;text-align:left;margin:0"><span>La casa</span></span>
+<h2>Bienvenidos a <span class="k-nombre">Casa Fenollar</span></h2>
+<p>Una cocina honesta, con producto de temporada y de proximidad, y un servicio cercano para disfrutar sin prisas.</p>
+<p>Reserva tu mesa en un minuto desde el móvil, a cualquier hora del día.</p>
+<a class="btn" href="#reservas" style="margin-top:10px">Reserva tu mesa</a></div>
+<img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/galeria/salon-principal.jpg" alt="Sala del restaurante (imagen de ejemplo)" loading="lazy"></div></section>
+<section class="estrella"><div class="wrap"><div class="cab"><span>Lo más pedido</span><h2>Nuestros platos estrella</h2></div><div class="estrellas"><figure><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/arroz-bogavante.jpg" alt="Arroz de bogavante" loading="lazy"><figcaption><b>Arroz de bogavante</b><span>Meloso, para compartir</span></figcaption></figure><figure><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/solomillo-ternera.jpg" alt="Solomillo a la brasa" loading="lazy"><figcaption><b>Solomillo a la brasa</b><span>Con guarnición de temporada</span></figcaption></figure><figure><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/tarta-queso-frutos-rojos.jpg" alt="Tarta de queso" loading="lazy"><figcaption><b>Tarta de queso</b><span>El postre de la casa</span></figcaption></figure></div><div style="text-align:center;margin-top:28px"><a class="btn" href="#carta">Ver la carta completa</a></div></div></section>
+<section id="carta"><div class="wrap">
+<div class="cab"><span>Nuestra propuesta</span><h2>La Carta</h2></div>
+<div class="tabs"><button class="tab activa" data-t="entrantes">Entrantes</button><button class="tab" data-t="principales">Principales</button><button class="tab" data-t="postres">Postres</button><button class="tab" data-t="bebidas">Bebidas</button></div><div class="platos activa" id="entrantes"><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/croquetas-jamon-iberico.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Croquetas de jamón ibérico</h3><span class="precio">9,50 €</span></div><p>Cremosas, de receta casera.</p></div></div><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/pulpo-a-la-brasa.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Pulpo a la brasa</h3><span class="precio">16,00 €</span></div><p>Sobre puré de patata y pimentón.</p></div></div><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/burrata-tomate.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Burrata y tomate de huerta</h3><span class="precio">12,00 €</span></div><p>Con albahaca y aceite de oliva.</p></div></div><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/tartar-atun-rojo.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Tartar de atún rojo</h3><span class="precio">15,50 €</span></div><p>Con aguacate y aliño cítrico.</p></div></div></div><div class="platos" id="principales"><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/arroz-bogavante.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Arroz meloso de bogavante</h3><span class="precio">28,00 €</span></div><p>Mínimo 2 personas.</p></div></div><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/solomillo-ternera.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Solomillo de ternera a la brasa</h3><span class="precio">26,00 €</span></div><p>Con patata y pimientos.</p></div></div><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/lubina-sal.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Lubina a la sal</h3><span class="precio">24,00 €</span></div><p>Pescado del día.</p></div></div><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/risotto-setas-trufa.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Risotto de setas y trufa</h3><span class="precio">19,50 €</span></div><p>Cremoso, con parmesano.</p></div></div></div><div class="platos" id="postres"><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/tarta-queso-frutos-rojos.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Tarta de queso</h3><span class="precio">8,00 €</span></div><p>Con frutos rojos.</p></div></div><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/coulant-chocolate.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Coulant de chocolate</h3><span class="precio">8,50 €</span></div><p>Con helado de vainilla.</p></div></div><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/crema-catalana.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Crema catalana</h3><span class="precio">7,00 €</span></div><p>Receta de la casa.</p></div></div></div><div class="platos" id="bebidas"><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/copa-vino-tinto.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Copa de tinto reserva</h3><span class="precio">6,50 €</span></div><p>Selección de la casa.</p></div></div><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/cava.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Cava de la casa</h3><span class="precio">7,00 €</span></div><p>Copa.</p></div></div><div class="plato"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/carta/agua-mineral.jpg" alt="" loading="lazy"><div><div class="fila"><h3>Agua mineral</h3><span class="precio">3,00 €</span></div><p>Con o sin gas.</p></div></div></div>
+<p class="nota-carta">Platos y precios de ejemplo para esta muestra. Información de alérgenos disponible en sala.</p></div></section>
+<section class="galeria" id="galeria"><div class="wrap"><div class="cab"><span>Un vistazo</span><h2>Galería</h2></div><div class="fotos"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/galeria/mesa-mantel-elegante.jpg" alt="" loading="lazy"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/galeria/salon-principal.jpg" alt="" loading="lazy"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/galeria/copas-de-vino.jpg" alt="" loading="lazy"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/galeria/plato-principal-emplatado.jpg" alt="" loading="lazy"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/galeria/detalle-cocina.jpg" alt="" loading="lazy"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/galeria/barra-cocteleria.jpg" alt="" loading="lazy"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/galeria/terraza-exterior.jpg" alt="" loading="lazy"><img src="https://muestrarestaurantess.hamdaniel9pro.workers.dev/images/galeria/postre-muestra.jpg" alt="" loading="lazy"></div></div></section>
+<section class="reservas" id="reservas"><div class="wrap">
+<div class="cab"><span>Te esperamos</span><h2>Reserva tu mesa</h2><p>Elige día y hora y te confirmamos la reserva. Sin llamadas y a cualquier hora.</p></div>
+<form id="form">
+<div><label for="n">Nombre</label><input id="n" required placeholder="Tu nombre"></div>
+<div><label for="t">Teléfono</label><input id="t" type="tel" required placeholder="600 000 000"></div>
+<div><label for="f">Fecha</label><input id="f" type="date" required></div>
+<div><label for="h">Hora</label><select id="h" required><option value="">Elige hora</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option></select></div>
+<div><label for="p">Personas</label><select id="p"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option><option>Más de 6</option></select></div>
+<div><label for="e">Correo electrónico</label><input id="e" type="email" placeholder="Opcional"></div>
+<div class="ancho"><label for="c">Comentarios</label><textarea id="c" rows="3" placeholder="Alergias, celebración, trona…"></textarea></div>
+<div class="ancho"><button class="btn" type="submit">Confirmar reserva</button></div></form>
+<div class="ok" id="ok"><h3>¡Reserva recibida!</h3><p>Te confirmaremos la mesa por WhatsApp en breve.</p><button class="btn" style="margin-top:18px" onclick="location.reload()">Hacer otra reserva</button></div>
+<p class="o-llama">¿Prefieres llamar? <a class="k-tel k-tel-link" href="tel:+34960000000">960 00 00 00</a></p></div></section>
+<section class="info" id="horarios"><div class="wrap"><div class="cab"><span>Ven a vernos</span><h2>Horario y contacto</h2></div><div class="grid">
+<div><div class="tabla"><div><span>Lunes</span><span>Cerrado</span></div><div><span>Martes a jueves</span><span>13:00 – 16:00 · 20:00 – 23:00</span></div><div><span>Viernes y sábado</span><span>13:00 – 16:00 · 20:00 – 23:30</span></div><div><span>Domingo</span><span>13:00 – 16:00</span></div></div>
+<p class="nota-carta" style="text-align:left">Horario de ejemplo.</p></div>
+<div class="contacto"><div class="dato"><small>Teléfono</small><a class="k-tel k-tel-link" href="tel:+34960000000">960 00 00 00</a></div>
+<div class="dato"><small>Dirección</small><p><span class="k-dir">Calle de ejemplo, 1</span> · <span class="k-ciudad">Valencia</span></p></div>
+<div class="mapa-card"><p>Estamos en el centro, fácil de encontrar.</p><a class="btn" id="mapa" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Valencia">Cómo llegar</a></div></div></div></div></section>
+<section class="faq" id="faq"><div class="wrap"><div class="cab"><span>Antes de venir</span><h2>Preguntas frecuentes</h2></div>
+<details><summary>¿Es necesario reservar?</summary><p>Recomendamos reservar, sobre todo los fines de semana. Puedes hacerlo aquí mismo en un minuto.</p></details>
+<details><summary>¿Tenéis opciones vegetarianas o para alergias?</summary><p>Sí. Indícalo en los comentarios de la reserva y te informamos en sala.</p></details>
+<details><summary>¿Hacéis comidas de grupo o celebraciones?</summary><p>Sí. Para grupos de más de 6 personas, déjanos tus datos o llámanos y te preparamos una propuesta.</p></details>
+<details><summary>¿Se puede aparcar cerca?</summary><p>Hay zonas de aparcamiento en los alrededores; te recomendamos venir con tiempo.</p></details>
+</div></section>
+<footer><div class="wrap"><div class="grid">
+<div><div class="marca k-nombre" style="color:#fff">Casa Fenollar</div><p style="margin-top:8px">Cocina mediterránea en <span class="k-ciudad">Valencia</span>.</p></div>
+<div><h4>Contacto</h4><a class="k-tel k-tel-link" href="tel:+34960000000">960 00 00 00</a><p><span class="k-dir">Calle de ejemplo, 1</span></p></div>
+<div><h4>Enlaces</h4><a href="#carta">Carta</a><a href="#reservas">Reservar</a><a href="#horarios">Horario</a></div></div>
+<div class="legal"><span id="aviso2">Sitio de muestra · Imágenes, platos, precios y horario de ejemplo</span><span>Aviso legal · Privacidad · Cookies</span></div></div></footer>
+<div class="flotante"><a class="f-tel k-tel-link" href="tel:+34960000000" aria-label="Llamar">✆</a><a class="f-res" href="#reservas" aria-label="Reservar">✓</a></div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  function set(cls,val){ if(!val) return; document.querySelectorAll('.'+cls).forEach(function(el){el.textContent=val}); }
+  var nombre=q.get('nombre'), tel=q.get('tel'), ciudad=q.get('ciudad'), dir=q.get('dir'), desde=q.get('desde');
+  set('k-nombre',nombre); set('k-ciudad',ciudad); set('k-dir',dir);
+  if(tel){
+    var limpio=tel.replace(/[^0-9]/g,'');
+    var bonito=limpio.length===9?limpio.replace(/(\d{3})(\d{2})(\d{2})(\d{2})/,'$1 $2 $3 $4'):tel;
+    set('k-tel',bonito);
+    document.querySelectorAll('.k-tel-link').forEach(function(a){a.href='tel:+34'+limpio});
+  }
+  if(desde){ set('k-desde',desde); document.getElementById('desde').hidden=false; }
+  if(nombre){
+    document.title=nombre+' — Propuesta de diseño';
+    var t='Propuesta de diseño para '+nombre+' · Muestra no oficial · Imágenes de ejemplo';
+    document.getElementById('aviso').textContent=t; document.getElementById('aviso2').textContent='Propuesta de diseño no oficial · Imágenes, platos, precios y horario de ejemplo';
+  }
+  if(dir||ciudad){ document.getElementById('mapa').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent((dir||'')+' '+(ciudad||'')); }
+})();
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('.tab').forEach(function(x){x.classList.remove('activa')});
+  document.querySelectorAll('.platos').forEach(function(x){x.classList.remove('activa')});
+  b.classList.add('activa'); document.getElementById(b.dataset.t).classList.add('activa');})});
+document.getElementById('f').min=new Date().toISOString().split('T')[0];
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();this.style.display='none';document.getElementById('ok').style.display='block';});
+document.querySelectorAll('.menu a').forEach(function(a){a.addEventListener('click',function(){document.getElementById('menu').classList.remove('abierto')})});
+</script>
+</body>
+</html>
